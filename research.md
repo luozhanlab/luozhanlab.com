@@ -16,3 +16,8 @@ This section will gather observations and investigations around fibres, yarns, w
 - **Tools & process** — handweaving methods, production tools and ways to make processes more thoughtful and efficient.
 
 *New research notes and image records will be added here over time.*
+---
+
+HTML TEST
+
+**BOLD TEST**
