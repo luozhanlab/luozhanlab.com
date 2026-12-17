@@ -1,8 +1,19 @@
---- layout: default ---
-{{ page.eyebrow | default: page.title }}
-{{ page.title }}
-{% if page.lead %}
-{{ page.lead }}
-{% endif %}
 
-{{ content }}
+---
+layout: default
+---
+<main class="page-content">
+  <div class="page-heading">
+    {% if page.eyebrow %}
+      <p class="eyebrow">{{ page.eyebrow }}</p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}
+      <p class="page-lead">{{ page.lead }}</p>
+    {% endif %}
+  </div>
+
+  <div class="page-body">
+    {{ content }}
+  </div>
+</main>
