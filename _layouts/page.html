@@ -1,0 +1,8 @@
+--- layout: default ---
+{{ page.eyebrow | default: page.title }}
+{{ page.title }}
+{% if page.lead %}
+{{ page.lead }}
+{% endif %}
+
+{{ content }}
