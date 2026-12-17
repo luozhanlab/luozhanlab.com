@@ -1,0 +1,30 @@
+title: "Luozhan Lab"
+description: "Textile research, material exploration and weaving development."
+url: ""
+baseurl: ""
+lang: en
+markdown: kramdown
+permalink: /:categories/:title/
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      path: ""
+      type: "research"
+    values:
+      layout: "page"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "page"
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
