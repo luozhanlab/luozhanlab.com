@@ -24,35 +24,76 @@
     } catch (e) { return raw; }
   }
 
+  function replayShuttle(img) {
+    if (!img.dataset.ready) return;
+    img.src = shuttleAsset + '?play=' + Date.now();
+  }
+
   videoNodes.forEach(function (node) {
     const raw = (node.dataset.videoUrl || '').trim();
     if (!raw) return;
+
     node.classList.add('is-video');
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'media-video-trigger';
     button.setAttribute('aria-label', 'Play video');
+
     const mark = document.createElement('img');
-    mark.src = shuttleAsset;
     mark.alt = '';
-    mark.loading = 'lazy';
+    mark.decoding = 'async';
+    mark.addEventListener('load', function () {
+      mark.dataset.ready = 'true';
+      mark.classList.add('is-visible');
+    });
+    mark.addEventListener('error', function () {
+      button.classList.add('is-mark-unavailable');
+    });
     button.appendChild(mark);
+
+    let hasEntered = false;
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !hasEntered) {
+            hasEntered = true;
+            mark.src = shuttleAsset;
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.35 });
+      observer.observe(node);
+    } else {
+      hasEntered = true;
+      mark.src = shuttleAsset;
+    }
+
+    button.addEventListener('mouseenter', function () {
+      if (hasEntered) replayShuttle(mark);
+    });
+    button.addEventListener('focus', function () {
+      if (hasEntered) replayShuttle(mark);
+    });
+
     button.addEventListener('click', function (event) {
       event.preventDefault();
       event.stopPropagation();
       if (node.querySelector('.media-video-frame')) return;
+
       const frame = document.createElement('div');
       frame.className = 'media-video-frame';
       const iframe = document.createElement('iframe');
-      iframe.src = embedUrl(raw) + (embedUrl(raw).includes('?') ? '&' : '?') + 'autoplay=1';
+      const src = embedUrl(raw);
+      iframe.src = src + (src.includes('?') ? '&' : '?') + 'autoplay=1';
       iframe.title = 'LUOZHAN LAB video';
-      iframe.loading = 'lazy';
+      iframe.loading = 'eager';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
       frame.appendChild(iframe);
       node.appendChild(frame);
       button.remove();
     });
+
     node.appendChild(button);
   });
 })();
