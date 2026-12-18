@@ -195,28 +195,20 @@
     animate(state, rightEdge, 0, true, 1100, function () { clearThread(state); });
   }
 
-  // IntersectionObserver is the only trigger for the first centre-to-left movement.
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        const item = states.find(function (candidate) { return candidate.state.node === entry.target; });
-        if (item) item.beginIntro();
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12 });
-    states.forEach(function (item) { observer.observe(item.state.node); });
-  } else {
-    const checkVisible = function () {
-      states.forEach(function (item) {
-        const rect = item.state.node.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < window.innerHeight) item.beginIntro();
-      });
-    };
-    window.addEventListener('scroll', checkVisible, { passive: true });
-    window.addEventListener('resize', checkVisible, { passive: true });
-    checkVisible();
+  // Trigger only when the image's vertical centre reaches the viewport's centre line.
+  function checkCentreLine() {
+    const viewportCentre = window.innerHeight / 2;
+    states.forEach(function (item) {
+      if (item.state.introStarted) return;
+      const rect = item.state.node.getBoundingClientRect();
+      const imageCentre = rect.top + rect.height / 2;
+      if (imageCentre <= viewportCentre) item.beginIntro();
+    });
   }
+
+  window.addEventListener('scroll', checkCentreLine, { passive: true });
+  window.addEventListener('resize', checkCentreLine, { passive: true });
+  checkCentreLine();
 
   window.addEventListener('resize', function () {
     states.forEach(function (item) {
