@@ -63,18 +63,16 @@
 .lab-gallery {
   position: relative;
   width: 100%;
-  height: 760px;
+  height: 850px;
   margin-top: 60px;
   isolation: isolate;
 }
 
 .lab-photo {
   position: absolute;
-  width: 230px;
   cursor: pointer;
-  transition:
-    transform 0.35s ease,
-    filter 0.35s ease;
+  transition: transform 0.35s ease, filter 0.35s ease;
+  transform: none;
 }
 
 .lab-photo img {
@@ -85,7 +83,9 @@
 
 .lab-photo span {
   display: block;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .04em;
   margin-top: 9px;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -93,101 +93,102 @@
 
 .lab-photo:hover {
   z-index: 100;
-  transform: rotate(0deg) scale(1.08);
+  transform: scale(1.06);
 }
 
 .lab-photo:hover span {
   opacity: 1;
 }
 
-/* Individual positions */
+/* Straight, overlapping image arrangement */
 
 .photo-1 {
-  top: 5%;
-  left: 10%;
-  width: 250px;
-  transform: rotate(-7deg);
-  z-index: 2;
+  top: 4%;
+  left: 5%;
+  width: 320px;
+  z-index: 1;
 }
 
 .photo-2 {
-  top: 18%;
-  left: 35%;
-  width: 290px;
-  transform: rotate(5deg);
+  top: 17%;
+  left: 28%;
+  width: 350px;
   z-index: 3;
 }
 
 .photo-3 {
-  top: 2%;
-  left: 67%;
-  width: 210px;
-  transform: rotate(-4deg);
-  z-index: 1;
-}
-
-.photo-4 {
-  top: 48%;
-  left: 18%;
+  top: 1%;
+  left: 64%;
   width: 270px;
-  transform: rotate(4deg);
-  z-index: 4;
-}
-
-.photo-5 {
-  top: 52%;
-  left: 52%;
-  width: 240px;
-  transform: rotate(-6deg);
   z-index: 2;
 }
 
+.photo-4 {
+  top: 47%;
+  left: 13%;
+  width: 350px;
+  z-index: 5;
+}
+
+.photo-5 {
+  top: 50%;
+  left: 45%;
+  width: 320px;
+  z-index: 4;
+}
+
 .photo-6 {
-  top: 30%;
-  left: 76%;
-  width: 200px;
-  transform: rotate(6deg);
-  z-index: 3;
+  top: 29%;
+  left: 73%;
+  width: 250px;
+  z-index: 2;
 }
 
 /* Mobile */
 
 @media (max-width: 700px) {
   .lab-gallery {
-    height: 950px;
+    height: 1050px;
+    margin-top: 40px;
   }
 
   .lab-photo {
-    width: 42%;
+    width: 58%;
   }
 
   .photo-1 {
-    left: 5%;
-    top: 3%;
+    left: 0;
+    top: 2%;
+    width: 62%;
   }
 
   .photo-2 {
-    left: 43%;
-    top: 17%;
+    left: 35%;
+    top: 13%;
+    width: 63%;
   }
 
   .photo-3 {
-    left: 45%;
-    top: 42%;
+    left: 38%;
+    top: 34%;
+    width: 56%;
   }
 
   .photo-4 {
-    left: 5%;
-    top: 34%;
+    left: 2%;
+    top: 37%;
+    width: 64%;
   }
 
   .photo-5 {
-    left: 8%;
-    top: 66%;
+    left: 27%;
+    top: 59%;
+    width: 65%;
   }
 
   .photo-6 {
-    left: 53%;
-    top: 73%;
+    left: 0;
+    top: 76%;
+    width: 56%;
   }
 }
