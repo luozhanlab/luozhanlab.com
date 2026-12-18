@@ -967,3 +967,19 @@
   stroke-linejoin: round;
   pointer-events: none;
 }
+
+
+/* Image loading refinement: real image elements allow native lazy loading. */
+.home-v2 .hero-photo { background-image: none !important; }
+.home-v2 .hero-photo .home-image {
+  position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
+.home-v2 .hero-photo:before,
+.home-v2 .hero-photo:after { z-index: 1; pointer-events: none; }
+.home-v2 .hero-photo__placeholder { display: none; }
+.home-v2 .visual-card__image { background-image: none !important; }
+.home-v2 .visual-card__image > .home-image {
+  position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
