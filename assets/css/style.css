@@ -958,6 +958,30 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Fine-line play cue appears only after the shuttle has crossed the image. */
+.video-play-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 28px;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 420ms ease;
+  pointer-events: none;
+}
+.video-play-mark path {
+  fill: none;
+  stroke: rgba(245, 242, 234, .96);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.media-video-trigger.is-play-ready .video-play-mark { opacity: 1; }
+
 .hero-photo .shuttle-thread,
 .visual-card__image .shuttle-thread {
   fill: none;
