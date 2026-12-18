@@ -162,19 +162,33 @@
   function startPageMotion() {
     if (pageMotionStarted) return;
     pageMotionStarted = true;
+    document.removeEventListener('mouseenter', onFirstMouseEntry, true);
+    document.removeEventListener('pointermove', onFirstMouseEntry, true);
+    document.removeEventListener('mousemove', onFirstMouseEntry, true);
+    window.removeEventListener('pointerenter', onFirstMouseEntry, true);
     states.forEach(state => {
       const edge = metrics(state.node, state.svg).edge;
-      animate(state, 0, -edge, true, 850, () => {
+      // The shuttle is visible at the image center first, then travels left on first mouse entry.
+      state.x = 0;
+      state.button.querySelector('.shuttle-body').setAttribute('transform', 'translate(0 0)');
+      animate(state, 0, -edge, true, 1100, () => {
         state.introDone = true;
         if (state.pendingHover && state.hovered) sweepAcross(state);
       });
     });
   }
-  // Trigger as soon as the pointer enters the browser viewport/page.
-  // pointerover is a fallback for browsers that do not dispatch window pointerenter consistently.
-  window.addEventListener('pointerenter', startPageMotion, { once: true, passive: true });
-  document.addEventListener('pointerover', startPageMotion, { once: true, passive: true, capture: true });
-  window.addEventListener('pointermove', startPageMotion, { once: true, passive: true });
+
+  function onFirstMouseEntry(event) {
+    if (event && event.pointerType === 'touch') return;
+    startPageMotion();
+  }
+
+  // Use document-level entry plus first mouse movement. This also covers cases where
+  // the page finishes loading while the pointer is already inside the browser window.
+  document.addEventListener('mouseenter', onFirstMouseEntry, true);
+  document.addEventListener('pointermove', onFirstMouseEntry, { capture: true, passive: true });
+  document.addEventListener('mousemove', onFirstMouseEntry, { capture: true, passive: true });
+  window.addEventListener('pointerenter', onFirstMouseEntry, true);
 
   // Keep measurements correct after responsive layout changes.
   window.addEventListener('resize', () => {
