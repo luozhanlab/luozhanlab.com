@@ -771,3 +771,32 @@
   .visual-card__caption h3 { font-size: 12px; }
   .visual-card__image:after { opacity: 1; }
 }
+
+
+/* Final gallery alignment: each landscape/portrait pair shares the same height. */
+.visual-index-grid {
+  grid-template-columns: minmax(0, 9fr) minmax(0, 4fr);
+  column-gap: 14px;
+  row-gap: 64px;
+  align-items: start;
+}
+.visual-card--01 { grid-column: 1; grid-row: 1; }
+.visual-card--02 { grid-column: 2; grid-row: 1; }
+.visual-card--04 { grid-column: 1; grid-row: 2; }
+.visual-card--03 { grid-column: 2; grid-row: 2; }
+.visual-card--05 { grid-column: 1; grid-row: 3; }
+.visual-card--06 { grid-column: 2; grid-row: 3; }
+
+@media (max-width: 760px) {
+  .visual-index-grid {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 4fr);
+    column-gap: 8px;
+    row-gap: 32px;
+  }
+  .visual-card--01 { grid-column: 1; grid-row: 1; }
+  .visual-card--02 { grid-column: 2; grid-row: 1; }
+  .visual-card--04 { grid-column: 1; grid-row: 2; }
+  .visual-card--03 { grid-column: 2; grid-row: 2; }
+  .visual-card--05 { grid-column: 1; grid-row: 3; }
+  .visual-card--06 { grid-column: 2; grid-row: 3; }
+}
