@@ -1,5 +1,5 @@
 (function () {
-  const videoNodes = document.querySelectorAll('.hero-photo[data-video-url], .visual-card__image[data-video-url]');
+  const nodes = Array.from(document.querySelectorAll('.hero-photo[data-video-url], .visual-card__image[data-video-url]'));
 
   function embedUrl(raw) {
     try {
@@ -23,7 +23,7 @@
     } catch (e) { return raw; }
   }
 
-  function createShuttle() {
+  function makeMark() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'media-video-trigger';
@@ -42,104 +42,70 @@
     return button;
   }
 
-  function travelLimit(node, svg) {
-    const rect = svg.getBoundingClientRect();
-    const scale = 360 / rect.width;
-    return (node.clientWidth / 2 + rect.width / 2 + 12) * scale;
+  function metrics(node, svg) {
+    const width = svg.getBoundingClientRect().width || Math.max(150, Math.min(230, node.clientWidth * .24));
+    const scale = 360 / width;
+    const halfShuttle = width * .42;
+    const edge = (node.clientWidth / 2 + halfShuttle + 10) * scale;
+    return { edge: edge, scale: scale };
   }
 
-  function animate(button, node, from, to, withThread, duration) {
+  function animate(state, from, to, showThread, duration, onDone) {
+    const { button, node, svg } = state;
     const body = button.querySelector('.shuttle-body');
     const thread = button.querySelector('.shuttle-thread');
-    const svg = button.querySelector('.shuttle-mark');
-    if (button._raf) cancelAnimationFrame(button._raf);
+    if (state.raf) cancelAnimationFrame(state.raf);
 
     const start = performance.now();
+    const direction = Math.sign(to - from) || 1;
+    const scale = metrics(node, svg).scale;
     const ease = t => 1 - Math.pow(1 - t, 3);
-    const sign = to >= from ? 1 : -1;
 
-    function draw(now) {
+    function frame(now) {
       const t = Math.min(1, (now - start) / duration);
       const x = from + (to - from) * ease(t);
-      button._x = x;
+      state.x = x;
       body.setAttribute('transform', 'translate(' + x + ' 0)');
 
-      if (withThread) {
-        const rect = svg.getBoundingClientRect();
-        const scale = 360 / rect.width;
-        const limit = travelLimit(node, svg);
-        const trailingDirection = sign > 0 ? -1 : 1;
-        const available = Math.max(0, (limit - Math.abs(x)) / scale);
-        const length = Math.min(node.clientWidth * .48, Math.max(0, available));
-        const endX = 180 + x + trailingDirection * length * scale;
-        const bend = Math.min(16 * scale, length * scale * .055);
-        const control1 = 180 + x + trailingDirection * length * scale * .32;
-        const control2 = 180 + x + trailingDirection * length * scale * .72;
-        thread.setAttribute('d', 'M ' + (180 + x) + ' 58 C ' + control1 + ' ' + (58 + bend) + ', ' + control2 + ' ' + (58 + bend) + ', ' + endX + ' 58');
-        thread.style.opacity = length > 3 ? '1' : '0';
+      if (showThread) {
+        // The thread trails behind the shuttle with a restrained, shallow arc.
+        const trailDirection = direction > 0 ? -1 : 1;
+        const travel = Math.abs(x - from);
+        const length = Math.min(230 * scale, Math.max(0, travel * .82));
+        const startX = 180 + x;
+        const endX = startX + trailDirection * length;
+        const curve = Math.min(9 * scale, length * .045);
+        const c1 = startX + trailDirection * length * .32;
+        const c2 = startX + trailDirection * length * .72;
+        thread.setAttribute('d', 'M ' + startX + ' 58 C ' + c1 + ' ' + (58 + curve) + ', ' + c2 + ' ' + (58 + curve) + ', ' + endX + ' 58');
+        thread.style.opacity = String(Math.min(1, travel / (12 * scale)));
       } else {
         thread.setAttribute('d', '');
         thread.style.opacity = '0';
       }
 
       if (t < 1) {
-        button._raf = requestAnimationFrame(draw);
+        state.raf = requestAnimationFrame(frame);
       } else {
-        button._raf = null;
-        if (to === 0) {
-          body.setAttribute('transform', 'translate(0 0)');
+        state.raf = null;
+        if (to === 0 || Math.abs(to) >= metrics(node, svg).edge - 1) {
           thread.setAttribute('d', '');
           thread.style.opacity = '0';
         }
+        if (onDone) onDone();
       }
     }
-    button._raf = requestAnimationFrame(draw);
+    state.raf = requestAnimationFrame(frame);
   }
 
-  videoNodes.forEach(function (node) {
+  const states = nodes.map(node => {
     const raw = (node.dataset.videoUrl || '').trim();
-    if (!raw) return;
-
+    if (!raw) return null;
     node.classList.add('is-video');
-    const button = createShuttle();
+    const button = makeMark();
     node.appendChild(button);
-
-    let pageEntered = false;
-    let pointerOnImage = false;
-
-    function pageEnter() {
-      if (pageEntered) return;
-      pageEntered = true;
-      const limit = travelLimit(node, button.querySelector('.shuttle-mark'));
-      animate(button, node, Number.isFinite(button._x) ? button._x : 0, -limit, true, 850);
-    }
-
-    // First actual pointer movement onto the page sends the resting shuttle left.
-    window.addEventListener('pointermove', pageEnter, { once: true, passive: true });
-
-    node.addEventListener('pointerenter', function (event) {
-      if (event.pointerType === 'touch') return;
-      pageEntered = true;
-      pointerOnImage = true;
-      const limit = travelLimit(node, button.querySelector('.shuttle-mark'));
-      animate(button, node, -limit, limit, true, 1100);
-    });
-
-    node.addEventListener('pointerleave', function (event) {
-      if (event.pointerType === 'touch' || !pointerOnImage) return;
-      pointerOnImage = false;
-      animate(button, node, Number.isFinite(button._x) ? button._x : travelLimit(node, button.querySelector('.shuttle-mark')), 0, true, 900);
-    });
-
-    node.addEventListener('focusin', function () {
-      const limit = travelLimit(node, button.querySelector('.shuttle-mark'));
-      animate(button, node, -limit, limit, true, 1100);
-    });
-    node.addEventListener('focusout', function () {
-      animate(button, node, Number.isFinite(button._x) ? button._x : 0, 0, true, 900);
-    });
-
-    button.addEventListener('click', function (event) {
+    const state = { node, button, svg: button.querySelector('.shuttle-mark'), x: 0, raf: null, introDone: false, hovered: false, pendingHover: false };
+    button.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
       if (node.querySelector('.media-video-frame')) return;
@@ -156,5 +122,62 @@
       node.appendChild(frame);
       button.remove();
     });
-  });
+    node.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      state.hovered = true;
+      if (!state.introDone) {
+        state.pendingHover = true;
+        return;
+      }
+      sweepAcross(state);
+    });
+    node.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'touch' || !state.hovered) return;
+      state.hovered = false;
+      state.pendingHover = false;
+      animate(state, state.x, 0, true, 900);
+    });
+    node.addEventListener('focusin', () => {
+      state.hovered = true;
+      if (state.introDone) sweepAcross(state);
+      else state.pendingHover = true;
+    });
+    node.addEventListener('focusout', () => {
+      state.hovered = false;
+      state.pendingHover = false;
+      animate(state, state.x, 0, true, 900);
+    });
+    return state;
+  }).filter(Boolean);
+
+  function sweepAcross(state) {
+    const edge = metrics(state.node, state.svg).edge;
+    // Start just outside the left edge, then cross the entire image to the right.
+    state.x = -edge;
+    state.button.querySelector('.shuttle-body').setAttribute('transform', 'translate(' + (-edge) + ' 0)');
+    animate(state, -edge, edge, true, 1100);
+  }
+
+  let pageMotionStarted = false;
+  function startPageMotion() {
+    if (pageMotionStarted) return;
+    pageMotionStarted = true;
+    states.forEach(state => {
+      const edge = metrics(state.node, state.svg).edge;
+      animate(state, 0, -edge, true, 850, () => {
+        state.introDone = true;
+        if (state.pendingHover && state.hovered) sweepAcross(state);
+      });
+    });
+  }
+  window.addEventListener('pointermove', startPageMotion, { once: true, passive: true });
+
+  // Keep measurements correct after responsive layout changes.
+  window.addEventListener('resize', () => {
+    states.forEach(state => {
+      if (!state.raf && !state.hovered && state.x === 0) {
+        state.button.querySelector('.shuttle-body').setAttribute('transform', 'translate(0 0)');
+      }
+    });
+  }, { passive: true });
 })();
