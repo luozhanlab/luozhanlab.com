@@ -528,13 +528,7 @@
   .media-video-trigger img { animation: none !important; }
 }
 
-
-/* Card 05 — YouTube test video thumbnail */
-.visual-card--05 .visual-card__image {
-  background-image: linear-gradient(0deg, rgba(24,25,21,.12), transparent 58%), url('https://img.youtube.com/vi/936f7kZRDpg/maxresdefault.jpg');
-  background-size: cover;
-  background-position: center;
-}
+/* Video cards keep their locally uploaded cover images. */
 
 
 /* Final card proportions: 01/03/05 landscape, 02/04/06 portrait */
