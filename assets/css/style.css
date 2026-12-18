@@ -778,7 +778,7 @@
   grid-template-columns: repeat(13, minmax(0, 1fr));
   column-gap: 14px;
   row-gap: 14px;
-  align-items: start;
+  align-items: stretch;
 }
 .visual-card--01 { grid-column: 1 / span 9; grid-row: 1; }
 .visual-card--02 { grid-column: 10 / span 4; grid-row: 1; }
