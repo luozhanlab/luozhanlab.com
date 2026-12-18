@@ -48,6 +48,7 @@
     });
     mark.addEventListener('error', function () {
       button.classList.add('is-mark-unavailable');
+      button.remove();
     });
     button.appendChild(mark);
 
