@@ -413,3 +413,43 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-slide, .hero-controls label, .visual-card__image, .visual-card__image:after, .visual-card__caption { transition: none; }
 }
+
+
+/* Homepage visual index — camera-native 2:3 image proportions */
+.visual-index-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-items: start;
+  column-gap: 22px;
+  row-gap: 46px;
+}
+.visual-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  overflow: hidden;
+}
+.visual-card--01 { grid-column: 1 / span 3; grid-row: auto; margin-top: 0; }
+.visual-card--02 { grid-column: 5 / span 3; grid-row: auto; margin-top: 92px; }
+.visual-card--03 { grid-column: 9 / span 3; grid-row: auto; margin-top: 24px; }
+.visual-card--04 { grid-column: 2 / span 3; grid-row: auto; margin-top: 0; }
+.visual-card--05 { grid-column: 6 / span 3; grid-row: auto; margin-top: 82px; }
+.visual-card--06 { grid-column: 10 / span 3; grid-row: auto; margin-top: 18px; }
+
+@media (max-width: 760px) {
+  .visual-index-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    column-gap: 12px;
+    row-gap: 28px;
+  }
+  .visual-card { aspect-ratio: 2 / 3; }
+  .visual-card--01 { grid-column: 1 / span 3; margin-top: 0; }
+  .visual-card--02 { grid-column: 4 / span 3; margin-top: 46px; }
+  .visual-card--03 { grid-column: 2 / span 3; margin-top: 0; }
+  .visual-card--04 { grid-column: 4 / span 3; margin-top: 36px; }
+  .visual-card--05 { grid-column: 1 / span 3; margin-top: 0; }
+  .visual-card--06 { grid-column: 4 / span 3; margin-top: 40px; }
+}
