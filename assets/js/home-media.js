@@ -105,6 +105,11 @@
     const button = makeMark();
     node.appendChild(button);
     const state = { node, button, svg: button.querySelector('.shuttle-mark'), x: 0, raf: null, introDone: false, hovered: false, pendingHover: false };
+    // Make the shuttle visibly present at the exact centre from the first render.
+    button.querySelector('.shuttle-body').setAttribute('transform', 'translate(0 0)');
+    const initialThread = button.querySelector('.shuttle-thread');
+    initialThread.setAttribute('d', '');
+    initialThread.style.opacity = '0';
     button.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
@@ -135,7 +140,11 @@
       if (event.pointerType === 'touch' || !state.hovered) return;
       state.hovered = false;
       state.pendingHover = false;
-      animate(state, state.x, 0, true, 1100);
+      const rightEdge = metrics(state.node, state.svg).edge;
+      // Always return from the far right, even if the pointer leaves mid-sweep.
+      state.x = rightEdge;
+      state.button.querySelector('.shuttle-body').setAttribute('transform', 'translate(' + rightEdge + ' 0)');
+      animate(state, rightEdge, 0, true, 1100);
     });
     node.addEventListener('focusin', () => {
       state.hovered = true;
@@ -145,7 +154,10 @@
     node.addEventListener('focusout', () => {
       state.hovered = false;
       state.pendingHover = false;
-      animate(state, state.x, 0, true, 1100);
+      const rightEdge = metrics(state.node, state.svg).edge;
+      state.x = rightEdge;
+      state.button.querySelector('.shuttle-body').setAttribute('transform', 'translate(' + rightEdge + ' 0)');
+      animate(state, rightEdge, 0, true, 1100);
     });
     return state;
   }).filter(Boolean);
