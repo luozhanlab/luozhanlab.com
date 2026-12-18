@@ -552,3 +552,43 @@
   .visual-card--04,
   .visual-card--06 { aspect-ratio: 2 / 3; }
 }
+
+/* Typography and one-line homepage card captions */
+.visual-card__caption {
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  max-width: none;
+  min-width: 0;
+}
+.visual-card__caption span,
+.visual-card__caption h3 {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Noto Sans SC", sans-serif;
+}
+.visual-card__caption span {
+  font-size: 9px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: .08em;
+  margin-bottom: 7px;
+}
+.visual-card__caption h3 {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: .02em;
+}
+@media (max-width: 760px) {
+  .visual-card__caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .visual-card__caption span { font-size: 7px; }
+  .visual-card__caption h3 { font-size: 13px; }
+}
