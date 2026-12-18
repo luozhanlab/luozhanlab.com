@@ -1,5 +1,5 @@
 (function () {
-  const shuttleAsset = "{{ '/assets/images/animations/shuttle/shuttle.gif' | relative_url }}";
+  const shuttleAsset = '/assets/images/animations/shuttle/shuttle.gif';
   const videoNodes = document.querySelectorAll('.hero-photo[data-video-url], .visual-card__image[data-video-url]');
 
   function embedUrl(raw) {
