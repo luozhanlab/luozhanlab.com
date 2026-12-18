@@ -36,7 +36,8 @@
       '<path d="M132 44 L143 44 M132 56 L143 56 M217 44 L228 44 M217 56 L228 56"/>' +
       '<path d="M148 42 L148 58 M155 41 L155 59 M162 41 L162 59 M169 41 L169 59 M176 41 L176 59 M183 41 L183 59 M190 41 L190 59 M197 41 L197 59 M204 41 L204 59 M211 42 L211 58"/>' +
       '<path d="M143 50 H217"/>' +
-      '</g></svg>';
+      '</g></svg>' +
+      '<svg class="video-play-mark" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><path d="M6 4 L21 15 L6 26 Z" /></svg>';
     return button;
   }
 
@@ -85,7 +86,10 @@
         const c1 = startX + trailDirection * length * .32;
         const c2 = startX + trailDirection * length * .72;
         thread.setAttribute('d', 'M ' + startX + ' 58 C ' + c1 + ' ' + (58 + curve) + ', ' + c2 + ' ' + (58 + curve) + ', ' + endX + ' 58');
-        thread.style.opacity = String(Math.min(1, travel / (12 * scale)));
+        const threadIn = Math.min(1, travel / (12 * scale));
+        const fadeStart = 0.76;
+        const fadeOut = t <= fadeStart ? 1 : 1 - ease((t - fadeStart) / (1 - fadeStart));
+        thread.style.opacity = String(threadIn * fadeOut);
       } else {
         clearThread(state);
       }
@@ -182,12 +186,16 @@
 
   function sweepAcross(state) {
     const edge = metrics(state.node, state.svg).edge;
+    state.button.classList.remove('is-play-ready');
     setPosition(state, -edge);
     clearThread(state);
-    animate(state, -edge, edge, true, 1800);
+    animate(state, -edge, edge, true, 1800, function () {
+      if (state.hovered) state.button.classList.add('is-play-ready');
+    });
   }
 
   function returnToCentre(state) {
+    state.button.classList.remove('is-play-ready');
     const rightEdge = metrics(state.node, state.svg).edge;
     // Always start the return at the far right, regardless of where the sweep stopped.
     setPosition(state, rightEdge);
