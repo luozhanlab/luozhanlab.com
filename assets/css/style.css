@@ -453,3 +453,37 @@
   .visual-card--05 { grid-column: 1 / span 3; margin-top: 0; }
   .visual-card--06 { grid-column: 4 / span 3; margin-top: 40px; }
 }
+
+
+/* Homepage media assets and on-demand video support */
+.hero-photo--1 { background-image: linear-gradient(0deg, rgba(24,25,21,.28), transparent 55%), url('../images/home/hero/hero-01-materials.jpg'); background-size: cover; background-position: center; }
+.hero-photo--2 { background-image: linear-gradient(0deg, rgba(24,25,21,.30), transparent 55%), url('../images/home/hero/hero-02-weaving.jpg'); background-size: cover; background-position: center; }
+.hero-photo--3 { background-image: linear-gradient(0deg, rgba(24,25,21,.26), transparent 55%), url('../images/home/hero/hero-03-development.jpg'); background-size: cover; background-position: center; }
+.visual-card--01 .visual-card__image { background-image: url('../images/home/cards/card-01-material-study.jpg'); background-size: cover; background-position: center; }
+.visual-card--02 .visual-card__image { background-image: url('../images/home/cards/card-02-woven-textile.jpg'); background-size: cover; background-position: center; }
+.visual-card--03 .visual-card__image { background-image: url('../images/home/cards/card-03-experiment.jpg'); background-size: cover; background-position: center; }
+.visual-card--04 .visual-card__image { background-image: url('../images/home/cards/card-04-fabric-development.jpg'); background-size: cover; background-position: center; }
+.visual-card--05 .visual-card__image { background-image: url('../images/home/cards/card-05-process.jpg'); background-size: cover; background-position: center; }
+.visual-card--06 .visual-card__image { background-image: url('../images/home/cards/card-06-research.jpg'); background-size: cover; background-position: center; }
+
+.hero-photo.is-video, .visual-card__image.is-video { cursor: pointer; }
+.media-video-trigger {
+  position: absolute; z-index: 5; left: 50%; top: 50%;
+  width: 100px; height: 76px; transform: translate(-50%,-50%);
+  border: 0; padding: 0; background: transparent; cursor: pointer;
+}
+.media-video-trigger img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  opacity: .9; filter: drop-shadow(0 1px 4px rgba(0,0,0,.2));
+}
+.media-video-trigger:hover img { opacity: 1; }
+.media-video-frame {
+  position: absolute; z-index: 8; inset: 0; width: 100%; height: 100%;
+  border: 0; background: #171714;
+}
+.media-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.hero-photo .media-video-trigger { width: clamp(100px, 12vw, 170px); height: clamp(76px, 9vw, 128px); }
+.visual-card__image .media-video-trigger { width: 72px; height: 56px; }
+@media (prefers-reduced-motion: reduce) {
+  .media-video-trigger img { animation: none !important; }
+}
