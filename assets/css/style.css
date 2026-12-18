@@ -388,7 +388,7 @@
   .home-hero { padding-top: 25px; }
   .home-hero__topline { align-items: flex-start; gap: 10px; }
   .home-hero__index { text-align: right; font-size: 7px; }
-  .hero-stage { height: 520px; }
+  .hero-stage { height: auto; aspect-ratio: 4 / 3; }
   .hero-slide__caption { left: 22px; right: 20px; bottom: 30px; }
   .hero-slide__caption h1 { font-size: clamp(27px, 8vw, 39px); }
   .home-intro { grid-template-columns: 1fr; gap: 25px; padding-top: 65px; padding-bottom: 65px; }
