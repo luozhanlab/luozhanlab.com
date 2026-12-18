@@ -3,6 +3,24 @@
   if (!stage) return;
 
   const radios = Array.from(document.querySelectorAll('input[name="home-hero"]'));
+
+  function loadSlideImage(radio) {
+    const slide = document.querySelector('.hero-slide--' + (radios.indexOf(radio) + 1));
+    const photo = slide && slide.querySelector('.hero-photo[data-image-src]');
+    if (!photo || photo.querySelector('img')) return;
+    const img = document.createElement('img');
+    img.className = 'home-image';
+    img.alt = '';
+    img.decoding = 'async';
+    img.src = photo.dataset.imageSrc;
+    photo.appendChild(img);
+    photo.removeAttribute('data-image-src');
+  }
+
+  radios.forEach(function (radio) {
+    radio.addEventListener('change', function () { if (radio.checked) loadSlideImage(radio); });
+    if (radio.checked) loadSlideImage(radio);
+  });
   if (radios.length < 2) return;
 
   let startX = 0;
