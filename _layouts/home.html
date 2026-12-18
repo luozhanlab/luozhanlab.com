@@ -38,13 +38,22 @@ layout: default
           <p>Research, experiments and knowledge gathered through making.</p>
         </div>
       </article>
+      <label class="hero-arrow hero-arrow--prev hero-arrow--slide-1" for="hero-slide-3" aria-label="Previous image">‹</label>
+      <label class="hero-arrow hero-arrow--next hero-arrow--slide-1" for="hero-slide-2" aria-label="Next image">›</label>
+      <label class="hero-arrow hero-arrow--prev hero-arrow--slide-2" for="hero-slide-1" aria-label="Previous image">‹</label>
+      <label class="hero-arrow hero-arrow--next hero-arrow--slide-2" for="hero-slide-3" aria-label="Next image">›</label>
+      <label class="hero-arrow hero-arrow--prev hero-arrow--slide-3" for="hero-slide-2" aria-label="Previous image">‹</label>
+      <label class="hero-arrow hero-arrow--next hero-arrow--slide-3" for="hero-slide-1" aria-label="Next image">›</label>
     </div>
 
     <div class="hero-controls" aria-label="Choose featured image">
-      <label for="hero-slide-1"><span>01</span></label>
-      <label for="hero-slide-2"><span>02</span></label>
-      <label for="hero-slide-3"><span>03</span></label>
-      <span class="hero-controls__hint">SELECT A VIEW</span>
+      <div class="hero-pagination">
+        <label for="hero-slide-1"><span>01</span><i></i></label>
+        <label for="hero-slide-2"><span>02</span><i></i></label>
+        <label for="hero-slide-3"><span>03</span><i></i></label>
+      </div>
+      <span class="hero-controls__current"><b class="hero-controls__current--1">01</b><b class="hero-controls__current--2">02</b><b class="hero-controls__current--3">03</b><span> / 03</span></span>
+      <span class="hero-controls__hint">SWIPE OR USE ARROWS</span>
     </div>
   </section>
 
@@ -103,3 +112,4 @@ layout: default
 </main>
 
 <script src="{{ '/assets/js/home-media.js' | relative_url }}?v=20261218-media-v1" defer></script>
+<script src="{{ '/assets/js/home-carousel.js' | relative_url }}?v=20261219-carousel-v1" defer></script>
