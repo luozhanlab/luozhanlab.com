@@ -415,7 +415,47 @@
 }
 
 
-/* Homepage visual index — camera-native 2:3 image proportions */
+/* Homepage visual index — preserve the uploaded mix of landscape and portrait photos */
+.visual-index-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-items: start;
+  column-gap: 22px;
+  row-gap: 46px;
+}
+.visual-card {
+  position: relative;
+  display: block;
+  height: auto;
+  overflow: hidden;
+}
+.visual-card--01, .visual-card--03, .visual-card--05 { aspect-ratio: 3 / 2; }
+.visual-card--02, .visual-card--04, .visual-card--06 { aspect-ratio: 2 / 3; }
+
+.visual-card--01 { grid-column: 1 / span 4; margin-top: 0; }
+.visual-card--02 { grid-column: 6 / span 3; margin-top: 76px; }
+.visual-card--03 { grid-column: 10 / span 4; margin-top: 18px; }
+.visual-card--04 { grid-column: 2 / span 3; margin-top: 0; }
+.visual-card--05 { grid-column: 6 / span 4; margin-top: 82px; }
+.visual-card--06 { grid-column: 11 / span 3; margin-top: 12px; }
+
+@media (max-width: 760px) {
+  .visual-index-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 28px;
+  }
+  .visual-card--01 { grid-column: 1 / span 4; aspect-ratio: 3 / 2; margin-top: 0; }
+  .visual-card--02 { grid-column: 4 / span 3; aspect-ratio: 2 / 3; margin-top: 44px; }
+  .visual-card--03 { grid-column: 1 / span 4; aspect-ratio: 3 / 2; margin-top: 0; }
+  .visual-card--04 { grid-column: 4 / span 3; aspect-ratio: 2 / 3; margin-top: 34px; }
+  .visual-card--05 { grid-column: 1 / span 4; aspect-ratio: 3 / 2; margin-top: 0; }
+  .visual-card--06 { grid-column: 4 / span 3; aspect-ratio: 2 / 3; margin-top: 38px; }
+}
+
+/* Homepage media assets and on-demand video support */
+
 .visual-index-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
