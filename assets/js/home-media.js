@@ -5,11 +5,16 @@
   function embedUrl(raw) {
     try {
       const url = new URL(raw, window.location.href);
-      const host = url.hostname.replace(/^www\\./, '');
+      const host = url.hostname.replace(/^www\./, '');
       if (host === 'youtube.com' || host === 'm.youtube.com') {
         const id = url.searchParams.get('v');
         if (url.pathname.startsWith('/embed/')) return url.href;
-        if (id) return 'https://www.youtube-nocookie.com/embed/' + id;
+        if (id) {
+          const embed = new URL('https://www.youtube-nocookie.com/embed/' + id);
+          const time = url.searchParams.get('t');
+          if (time) embed.searchParams.set('start', parseInt(time, 10) || 0);
+          return embed.href;
+        }
       }
       if (host === 'youtu.be') return 'https://www.youtube-nocookie.com/embed/' + url.pathname.slice(1);
       if (host === 'vimeo.com') return 'https://player.vimeo.com/video/' + url.pathname.split('/').filter(Boolean).pop();
