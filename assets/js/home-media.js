@@ -145,6 +145,7 @@
       iframe.title = 'LUOZHAN LAB video';
       iframe.loading = 'eager';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allowFullscreen = true;
       frame.appendChild(iframe);
       node.appendChild(frame);
