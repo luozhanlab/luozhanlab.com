@@ -52,6 +52,7 @@
       const t = Math.min(1, (now - start) / duration);
       const p = ease(t);
       const x = from + (to - from) * p;
+      button._x = x;
       body.setAttribute('transform', 'translate(' + x + ' 0)');
       if (drawThread) {
         const spoolX = 180 + x;
@@ -107,7 +108,7 @@
 
     node.addEventListener('pointerleave', function () {
       if (!hasSwept) return;
-      animateShuttle(button, 460, 0, false, 850);
+      animateShuttle(button, Number.isFinite(button._x) ? button._x : 460, 0, false, 850);
       hasSwept = false;
     });
 
