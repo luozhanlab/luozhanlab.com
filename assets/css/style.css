@@ -916,3 +916,54 @@
 @media (prefers-reduced-motion: reduce) {
   .shuttle-mark { display: none; }
 }
+
+
+/* Final shuttle positioning override: the trigger always fills its image container. */
+.hero-photo .media-video-trigger,
+.visual-card__image .media-video-trigger {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  transform: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.hero-photo .shuttle-mark,
+.visual-card__image .shuttle-mark {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  width: clamp(150px, 24%, 230px);
+  height: auto;
+  max-width: none;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.hero-photo .shuttle-body,
+.visual-card__image .shuttle-body {
+  fill: none;
+  stroke: rgba(245, 242, 234, .94);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero-photo .shuttle-thread,
+.visual-card__image .shuttle-thread {
+  fill: none;
+  stroke: rgba(245, 242, 234, .94);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
