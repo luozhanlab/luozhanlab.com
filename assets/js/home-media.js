@@ -135,7 +135,7 @@
       if (event.pointerType === 'touch' || !state.hovered) return;
       state.hovered = false;
       state.pendingHover = false;
-      animate(state, state.x, 0, true, 900);
+      animate(state, state.x, 0, true, 1100);
     });
     node.addEventListener('focusin', () => {
       state.hovered = true;
@@ -145,7 +145,7 @@
     node.addEventListener('focusout', () => {
       state.hovered = false;
       state.pendingHover = false;
-      animate(state, state.x, 0, true, 900);
+      animate(state, state.x, 0, true, 1100);
     });
     return state;
   }).filter(Boolean);
@@ -155,7 +155,7 @@
     // Start just outside the left edge, then cross the entire image to the right.
     state.x = -edge;
     state.button.querySelector('.shuttle-body').setAttribute('transform', 'translate(' + (-edge) + ' 0)');
-    animate(state, -edge, edge, true, 1100);
+    animate(state, -edge, edge, true, 1800);
   }
 
   let pageMotionStarted = false;
@@ -170,6 +170,10 @@
       });
     });
   }
+  // Trigger as soon as the pointer enters the browser viewport/page.
+  // pointerover is a fallback for browsers that do not dispatch window pointerenter consistently.
+  window.addEventListener('pointerenter', startPageMotion, { once: true, passive: true });
+  document.addEventListener('pointerover', startPageMotion, { once: true, passive: true, capture: true });
   window.addEventListener('pointermove', startPageMotion, { once: true, passive: true });
 
   // Keep measurements correct after responsive layout changes.
