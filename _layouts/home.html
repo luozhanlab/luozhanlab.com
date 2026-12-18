@@ -2,103 +2,102 @@
 layout: default
 ---
 
-<main>
-  <section class="hero wrap">
-    <div class="hero-copy">
+<main class="home-v2">
+  <section class="home-hero wrap" aria-label="LUOZHAN LAB visual introduction">
+    <div class="home-hero__topline">
       <p class="eyebrow">TEXTILE / MATERIAL / EXPERIMENT</p>
-      <h1>Exploring the <em>possibilities</em> of textiles.</h1>
-      <p class="intro">
-        An independent textile practice exploring materials, structures and the possibilities of handweaving — from the first material question to the woven outcome.
-      </p>
-      <a class="text-link" href="{{ '/about/' | relative_url }}">ABOUT THE LAB →</a>
+      <p class="home-hero__index">INDEPENDENT TEXTILE PRACTICE&nbsp; · &nbsp;2026</p>
     </div>
 
-    <div class="hero-art">
-      <div class="woven-field"></div>
-      <span class="image-note">FIG. 001 — STRUCTURE STUDY</span>
-    </div>
+    <input class="hero-radio" type="radio" name="home-hero" id="hero-slide-1" checked>
+    <input class="hero-radio" type="radio" name="home-hero" id="hero-slide-2">
+    <input class="hero-radio" type="radio" name="home-hero" id="hero-slide-3">
 
-    <div class="hero-index">
-      <span>LUOZHAN LAB</span>
-      <span>INDEPENDENT TEXTILE RESEARCH</span>
-      <span>EST. —</span>
-    </div>
-  </section>
-
-  <section class="intro-strip">
-    <div class="wrap strip-inner">
-      <p class="eyebrow">A PRACTICE IN THREE PARTS</p>
-      <p>
-        Research begins with curiosity.<br>
-        Development gives ideas a material form.<br>
-        Knowledge keeps the process moving.
-      </p>
-    </div>
-  </section>
-
-  <section class="feature-section wrap">
-    <div class="section-heading">
-      <p class="eyebrow">01 / RESEARCH</p>
-      <span class="section-aside">OBSERVE — QUESTION — EXPERIMENT</span>
-    </div>
-
-    <div class="feature-grid">
-      <div class="feature-visual research-visual">
-        <div class="fiber-lines"></div>
-        <span>FIBRE / STRUCTURE / PROCESS</span>
-      </div>
-      <div class="feature-copy">
-        <p class="eyebrow">MATERIAL STUDIES</p>
-        <h2>Understanding <em>what a material</em> can become.</h2>
-        <p>
-          Ongoing investigations into natural fibres, yarns, woven structures and the details hidden inside familiar processes.
-        </p>
-        <a class="text-link" href="{{ '/research/' | relative_url }}">EXPLORE RESEARCH →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="feature-section wrap">
-    <div class="section-heading">
-      <p class="eyebrow">02 / DEVELOPMENT</p>
-      <span class="section-aside">IDEA — SAMPLE — PRODUCTION</span>
-    </div>
-
-    <div class="feature-grid reverse">
-      <div class="feature-visual development-visual">
-        <div class="sample-stack">
-          <i></i><i></i><i></i><i></i>
+    <div class="hero-stage">
+      <article class="hero-slide hero-slide--1">
+        <div class="hero-photo hero-photo--1"><span class="hero-photo__placeholder">IMAGE 01</span></div>
+        <div class="hero-slide__caption">
+          <p class="eyebrow">01 / MATERIAL STUDIES</p>
+          <h1>从材料开始，<em>发现织物的可能。</em></h1>
+          <p>Observing materials, fibres and the details within them.</p>
         </div>
-      </div>
-      <div class="feature-copy">
-        <p class="eyebrow">TEXTILE DEVELOPMENT / 2026</p>
-        <h2>Bridging the gap <em>between design</em> and weaving.</h2>
-        <p>
-          Technical guidance and project coordination for designers and studios — translating creative intentions into woven samples and considered production.
-        </p>
-        <a class="text-link" href="{{ '/development/' | relative_url }}">DEVELOPMENT SERVICES →</a>
-      </div>
+      </article>
+      <article class="hero-slide hero-slide--2">
+        <div class="hero-photo hero-photo--2"><span class="hero-photo__placeholder">IMAGE 02</span></div>
+        <div class="hero-slide__caption">
+          <p class="eyebrow">02 / WEAVING &amp; DEVELOPMENT</p>
+          <h1>让想法，<em>成为可以触摸的织物。</em></h1>
+          <p>From a first sample to a woven outcome.</p>
+        </div>
+      </article>
+      <article class="hero-slide hero-slide--3">
+        <div class="hero-photo hero-photo--3"><span class="hero-photo__placeholder">IMAGE 03</span></div>
+        <div class="hero-slide__caption">
+          <p class="eyebrow">03 / RESEARCH IN PRACTICE</p>
+          <h1>在持续制作中，<em>理解材料。</em></h1>
+          <p>Research, experiments and knowledge gathered through making.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="hero-controls" aria-label="Choose featured image">
+      <label for="hero-slide-1"><span>01</span></label>
+      <label for="hero-slide-2"><span>02</span></label>
+      <label for="hero-slide-3"><span>03</span></label>
+      <span class="hero-controls__hint">SELECT A VIEW</span>
     </div>
   </section>
 
-  <section class="knowledge-band">
-    <div class="wrap knowledge-inner">
-      <div>
-        <p class="eyebrow">03 / KNOWLEDGE</p>
-        <h2>Notes from <em>the process.</em></h2>
-      </div>
-      <div>
-        <p>
-          Technical notes, learning resources and practical knowledge gathered through making. A growing archive for people who want to understand textiles more deeply.
-        </p>
-        <a class="text-link" href="{{ '/knowledge/' | relative_url }}">READ &amp; LEARN →</a>
-      </div>
+  <section class="home-intro wrap">
+    <div class="home-intro__label">
+      <p class="eyebrow">LUOZHAN LAB / 洛盏</p>
+      <p class="home-intro__small">AN INDEPENDENT TEXTILE PRACTICE</p>
+    </div>
+    <div class="home-intro__copy">
+      <h2>围绕材料、结构与手工织造，<br>持续探索织物的可能性。</h2>
+      <p class="home-intro__en">An independent textile practice exploring materials, structures and the possibilities of handweaving — from the first material question to the woven outcome.</p>
     </div>
   </section>
 
-  <section class="closing wrap">
-    <p class="eyebrow">HAVE A TEXTILE QUESTION OR A PROJECT IN MIND?</p>
-    <h2>Let's find out <em>what the material can do.</em></h2>
-    <a class="text-link" href="{{ '/contact/' | relative_url }}">GET IN TOUCH →</a>
+  <section class="home-visual-index wrap">
+    <div class="visual-index-heading">
+      <p class="eyebrow">A CLOSER LOOK</p>
+      <p>研究 · 作品 · 过程 · 分享</p>
+    </div>
+
+    <div class="visual-index-grid">
+      <a class="visual-card visual-card--01" href="{{ '/research/' | relative_url }}">
+        <div class="visual-card__image visual-card__image--01"></div>
+        <div class="visual-card__caption"><span>01 / MATERIAL STUDIES</span><h3>材料观察</h3></div>
+      </a>
+      <a class="visual-card visual-card--02" href="{{ '/projects/' | relative_url }}">
+        <div class="visual-card__image visual-card__image--02"></div>
+        <div class="visual-card__caption"><span>02 / WORKS</span><h3>织物与作品</h3></div>
+      </a>
+      <a class="visual-card visual-card--03" href="{{ '/research/' | relative_url }}">
+        <div class="visual-card__image visual-card__image--03"></div>
+        <div class="visual-card__caption"><span>03 / EXPERIMENTS</span><h3>结构与实验</h3></div>
+      </a>
+      <a class="visual-card visual-card--04" href="{{ '/development/' | relative_url }}">
+        <div class="visual-card__image visual-card__image--04"></div>
+        <div class="visual-card__caption"><span>04 / FABRIC DEVELOPMENT</span><h3>面料开发</h3></div>
+      </a>
+      <a class="visual-card visual-card--05" href="{{ '/knowledge/' | relative_url }}">
+        <div class="visual-card__image visual-card__image--05"></div>
+        <div class="visual-card__caption"><span>05 / ONLINE COURSES</span><h3>课程与分享</h3></div>
+      </a>
+      <a class="visual-card visual-card--06" href="{{ '/knowledge/' | relative_url }}">
+        <div class="visual-card__image visual-card__image--06"></div>
+        <div class="visual-card__caption"><span>06 / NOTES &amp; PROCESS</span><h3>研究记录</h3></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-bottom wrap">
+    <p class="eyebrow">EXPLORE LUOZHAN LAB</p>
+    <div class="home-bottom__links">
+      <a href="{{ '/about/' | relative_url }}">关于 / About <span>↗</span></a>
+      <a href="{{ '/contact/' | relative_url }}">联系 / Contact <span>↗</span></a>
+    </div>
   </section>
 </main>
