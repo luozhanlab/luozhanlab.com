@@ -535,3 +535,20 @@
   background-size: cover;
   background-position: center;
 }
+
+
+/* Final card proportions: 01/03/05 landscape, 02/04/06 portrait */
+.visual-card--01,
+.visual-card--03,
+.visual-card--05 { aspect-ratio: 3 / 2; }
+.visual-card--02,
+.visual-card--04,
+.visual-card--06 { aspect-ratio: 2 / 3; }
+@media (max-width: 760px) {
+  .visual-card--01,
+  .visual-card--03,
+  .visual-card--05 { aspect-ratio: 3 / 2; }
+  .visual-card--02,
+  .visual-card--04,
+  .visual-card--06 { aspect-ratio: 2 / 3; }
+}
