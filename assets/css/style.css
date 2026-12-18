@@ -63,7 +63,7 @@
 .lab-gallery {
   position: relative;
   width: 100%;
-  height: 980px;
+  height: 820px;
   margin-top: 50px;
   isolation: isolate;
 }
@@ -71,8 +71,9 @@
 .lab-photo {
   position: absolute;
   cursor: pointer;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
   transition: transform 0.35s ease, filter 0.35s ease;
-  transform: none;
 }
 
 .lab-photo img {
@@ -93,98 +94,99 @@
 
 .lab-photo:hover {
   z-index: 100;
-  transform: scale(1.07);
+  transform: translate(-50%, -50%) scale(1.07);
 }
 
 .lab-photo:hover span {
   opacity: 1;
 }
 
-/* A compact composition: photographs visibly overlap */
+/* Start from one shared centre, then fan the photographs out slightly.
+   The large overlap is intentional: this should read as one gathered pile. */
 
 .photo-1 {
-  top: 10px;
-  left: 4%;
+  top: 27%;
+  left: 38%;
   width: 390px;
-  z-index: 1;
-}
-
-.photo-2 {
-  top: 105px;
-  left: 27%;
-  width: 420px;
-  z-index: 3;
-}
-
-.photo-3 {
-  top: 35px;
-  left: 61%;
-  width: 300px;
   z-index: 2;
 }
 
-.photo-4 {
-  top: 300px;
-  left: 10%;
-  width: 410px;
+.photo-2 {
+  top: 37%;
+  left: 53%;
+  width: 420px;
   z-index: 5;
 }
 
+.photo-3 {
+  top: 25%;
+  left: 66%;
+  width: 300px;
+  z-index: 3;
+}
+
+.photo-4 {
+  top: 55%;
+  left: 36%;
+  width: 410px;
+  z-index: 6;
+}
+
 .photo-5 {
-  top: 350px;
-  left: 43%;
+  top: 61%;
+  left: 55%;
   width: 390px;
   z-index: 4;
 }
 
 .photo-6 {
-  top: 245px;
-  left: 70%;
+  top: 48%;
+  left: 69%;
   width: 270px;
-  z-index: 6;
+  z-index: 7;
 }
 
-/* Mobile: overlapping two-column arrangement */
+/* Mobile: keep the same gathered, overlapping composition */
 
 @media (max-width: 700px) {
   .lab-gallery {
-    height: 900px;
+    height: 760px;
     margin-top: 35px;
   }
 
   .photo-1 {
-    top: 0;
-    left: 0;
-    width: 67%;
+    top: 22%;
+    left: 35%;
+    width: 72%;
   }
 
   .photo-2 {
-    top: 115px;
-    left: 32%;
-    width: 68%;
+    top: 34%;
+    left: 62%;
+    width: 75%;
   }
 
   .photo-3 {
-    top: 265px;
-    left: 39%;
-    width: 59%;
+    top: 27%;
+    left: 76%;
+    width: 54%;
   }
 
   .photo-4 {
-    top: 325px;
-    left: 0;
-    width: 68%;
+    top: 54%;
+    left: 34%;
+    width: 73%;
   }
 
   .photo-5 {
-    top: 515px;
-    left: 30%;
-    width: 68%;
+    top: 64%;
+    left: 63%;
+    width: 72%;
   }
 
   .photo-6 {
-    top: 675px;
-    left: 0;
-    width: 59%;
+    top: 49%;
+    left: 76%;
+    width: 52%;
   }
 }
